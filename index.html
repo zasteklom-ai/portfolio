@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Илья Фалюш — Разработка сайтов, приложений и CRM под ключ</title>
+<meta name="description" content="Частный специалист по созданию сайтов, мобильных приложений и CRM-систем. Полный цикл разработки: от идеи и дизайна до запуска и поддержки. Кейсы: каталог коттеджей, сайт рантье, CRM для недвижимости, HDR Batch, приложения синхронизации.">
+<meta property="og:title" content="Илья Фалюш — Разработка digital-продуктов под ключ">
+<meta property="og:description" content="Сайты, мобильные приложения и CRM-системы полного цикла разработки. Фокус на бизнес-результате.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --bg-primary:#05070A; --bg-secondary:#0B1220; --panel:rgba(15,23,42,.6);
+  --text-primary:#E6EDF7; --text-secondary:#94A3B8;
+  --accent-cyan:#22D3EE; --accent-blue:#3B82F6;
+  --border:rgba(148,163,184,.2); --success:#22C55E; --warning:#F59E0B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;font-weight:600}
+.mono{font-family:'JetBrains Mono',monospace}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:2px}
+.tech-grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(148,163,184,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0}
+.radial-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.08) 0%,transparent 70%);pointer-events:none;z-index:0}
+.tech-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:2rem;backdrop-filter:blur(10px);transition:all .3s ease;position:relative}
+.tech-card::before,.tech-card::after{content:'';position:absolute;width:20px;height:20px;border:2px solid var(--accent-cyan);opacity:0;transition:opacity .3s ease}
+.tech-card::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.tech-card::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+.tech-card:hover{border-color:var(--accent-cyan);box-shadow:0 0 30px rgba(34,211,238,.15);transform:translateY(-4px)}
+.tech-card:hover::before,.tech-card:hover::after{opacity:1}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.875rem 1.75rem;background:var(--accent-cyan);color:#05070A;border:1px solid var(--accent-cyan);border-radius:6px;font-weight:600;cursor:pointer;transition:all .2s ease;text-decoration:none}
+.btn-primary:hover{background:transparent;color:var(--accent-cyan);box-shadow:0 0 25px rgba(34,211,238,.4)}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.875rem 1.75rem;background:transparent;color:var(--text-primary);border:1px solid var(--border);border-radius:6px;font-weight:500;cursor:pointer;transition:all .2s ease;text-decoration:none}
+.btn-secondary:hover{border-color:var(--accent-cyan);color:var(--accent-cyan)}
+.chip{display:inline-flex;align-items:center;padding:.375rem .875rem;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent-cyan);letter-spacing:.05em;text-transform:uppercase}
+section{position:relative;padding:6rem 0}
+.section-divider{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent)}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.shot-frame{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-secondary)}
+.shot-bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border-bottom:1px solid var(--border);background:rgba(5,7,10,.6)}
+.shot-dot{width:8px;height:8px;border-radius:50%;background:rgba(148,163,184,.35)}
+.shot-dot.live{background:var(--success)}
+.shot-url{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot-body{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--bg-secondary) 0%,var(--panel) 100%)}
+.shot-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.shot-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.case-grid{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:1024px){.case-grid{grid-template-columns:5fr 6fr;align-items:start}}
+.field-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent-cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+.case-row{padding:.875rem 0;border-bottom:1px solid rgba(148,163,184,.12)}
+.case-row:last-child{border-bottom:none}
+.mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:400px;height:100vh;background:var(--bg-secondary);border-left:1px solid var(--border);transition:right .3s ease;z-index:1000;padding:2rem}
+.mobile-menu.active{right:0}
+.filter-btn{padding:.5rem 1rem;background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--text-secondary);cursor:pointer;transition:all .2s ease;font-size:.875rem}
+.filter-btn:hover,.filter-btn.active,.filter-btn[aria-pressed="true"]{background:rgba(34,211,238,.1);border-color:var(--accent-cyan);color:var(--accent-cyan)}
+.accordion-item{border:1px solid var(--border);border-radius:8px;margin-bottom:1rem;overflow:hidden}
+.accordion-header{width:100%;text-align:left;padding:1.5rem;background:var(--panel);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;border:none;color:var(--text-primary);transition:background .2s ease}
+.accordion-header:hover{background:rgba(34,211,238,.05)}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height .3s ease;background:var(--bg-secondary)}
+.accordion-content.active{max-height:400px}
+.accordion-content-inner{padding:1.5rem}
+.pipeline-step{position:relative;padding-left:3rem}
+.pipeline-step::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
+.pipeline-step:not(:last-child)::before{bottom:-3rem}
+.pipeline-number{position:absolute;left:-12px;top:0;width:24px;height:24px;background:var(--bg-primary);border:2px solid var(--accent-cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent-cyan)}
+.form-input{width:100%;padding:.875rem 1rem;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text-primary);font-family:'Inter',sans-serif;transition:all .2s ease}
+.form-input:focus{outline:none;border-color:var(--accent-cyan);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+.form-label{display:block;margin-bottom:.5rem;color:var(--text-secondary);font-size:.875rem;font-weight:500}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+@media (max-width:768px){section{padding:4rem 0}.tech-card{padding:1.5rem}}
+</style>
+</head>
+<body>
+<div class="tech-grid-bg" aria-hidden="true"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md" style="background:rgba(5,7,10,.9);border-bottom:1px solid rgba(148,163,184,.12)">
+  <nav class="container mx-auto px-6 py-4 flex items-center justify-between" aria-label="Основная навигация">
+    <a href="#hero" class="text-xl font-bold tracking-wide" style="font-family:'Space Grotesk',sans-serif">ИЛЬЯ ФАЛЮШ<span class="mono text-xs text-cyan-400 ml-2 align-middle">// dev</span></a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#services" class="text-sm hover:text-cyan-400 transition-colors">Услуги</a>
+      <a href="#cases" class="text-sm hover:text-cyan-400 transition-colors">Кейсы</a>
+      <a href="#process" class="text-sm hover:text-cyan-400 transition-colors">Процесс</a>
+      <a href="#tech" class="text-sm hover:text-cyan-400 transition-colors">Технологии</a>
+      <a href="#contact" class="text-sm hover:text-cyan-400 transition-colors">Контакты</a>
+      <a href="#contact" class="btn-primary !py-2 !px-4 text-sm">Обсудить проект</a>
+    </div>
+    <button id="menuBtn" class="md:hidden text-2xl" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </nav>
+</header>
+
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+  <button id="closeMenu" class="absolute top-6 right-6 text-2xl" aria-label="Закрыть меню">✕</button>
+  <div class="flex flex-col gap-6 mt-16">
+    <a href="#services" class="text-lg hover:text-cyan-400">Услуги</a>
+    <a href="#cases" class="text-lg hover:text-cyan-400">Кейсы</a>
+    <a href="#process" class="text-lg hover:text-cyan-400">Процесс</a>
+    <a href="#tech" class="text-lg hover:text-cyan-400">Технологии</a>
+    <a href="#contact" class="text-lg hover:text-cyan-400">Контакты</a>
+    <a href="#contact" class="btn-primary text-center mt-4">Обсудить проект</a>
+  </div>
+</div>
+
+<main>
+<section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-24">
+  <div class="radial-glow" style="top:-200px;left:-200px" aria-hidden="true"></div>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+        <div class="mono text-xs text-cyan-400 mb-4">// FULL-CYCLE DEVELOPMENT · 2026</div>
+        <div class="flex flex-wrap gap-2 mb-6">
+          <span class="chip">WEB</span><span class="chip">MOBILE</span><span class="chip">CRM</span><span class="chip">AUTOMATION</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Разрабатываю digital-продукты под ключ: от идеи до запуска</h1>
+        <p class="text-lg md:text-xl text-slate-400 mb-8">Частный специалист по созданию сайтов, мобильных приложений и CRM-систем. Беру на себя весь процесс: от анализа задачи и дизайна до кода, запуска и поддержки. Фокус на бизнес-результате, понятной структуре и технической надёжности.</p>
+        <div class="flex flex-wrap gap-4 mb-6">
+          <a href="#contact" class="btn-primary">Обсудить проект →</a>
+          <a href="#cases" class="btn-secondary">Смотреть кейсы</a>
+        </div>
+        <div class="flex items-center gap-2 text-sm text-slate-400">
+          <span class="text-green-400">✓</span><span class="mono text-xs">УДАЛЁННО / ПО ВСЕМУ МИРУ</span>
+        </div>
+      </div>
+      <div class="fade-in relative">
+        <div class="tech-card p-6 md:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <span class="mono text-xs text-cyan-400">SYSTEM.STATUS</span>
+            <span class="mono text-xs text-slate-500">v.2026</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded">
+              <span class="mono text-xs md:text-sm truncate">goroda-mira.ru</span>
+              <span class="mono text-xs text-green-400 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>LIVE</span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded">
+              <span class="mono text-xs md:text-sm truncate">severnye-usadby.vercel.app</span>
+              <span class="mono text-xs text-green-400 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>LIVE</span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded">
+              <span class="mono text-xs md:text-sm truncate">barbershop-freedom.vercel.app</span>
+              <span class="mono text-xs text-green-400 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>LIVE</span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded">
+              <span class="mono text-xs md:text-sm">CRM · НЕДВИЖИМОСТЬ</span>
+              <span class="mono text-xs text-cyan-400">PROD</span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded">
+              <span class="mono text-xs md:text-sm">HDR BATCH · DESKTOP</span>
+              <span class="mono text-xs text-cyan-400">v1.2.1</span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded">
+              <span class="mono text-xs md:text-sm">ЦИКЛ РАБОТЫ</span>
+              <span class="mono text-xs text-cyan-400">ИДЕЯ → ЗАПУСК</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in max-w-4xl">
+      <div class="mono text-sm text-cyan-400 mb-4">[02] APPROACH</div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-8">Не просто «красиво», а решение бизнес-задачи</h2>
+      <div class="space-y-6 text-lg text-slate-400">
+        <p>Мне важно не просто «сделать красиво», а решить задачу, с которой пришёл клиент. Красивый дизайн без цели — это просто картинка. Продукт, который помогает продавать, автоматизировать, управлять процессами и масштабироваться — это инструмент, который работает на бизнес.</p>
+        <p>Каждый проект начинается с вопроса: какую задачу нужно решить? Ответ определяет всё: структуру, функционал, дизайн, технологии.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-12">
+        <div class="tech-card">
+          <div class="text-red-400 text-2xl mb-3">✕</div>
+          <h3 class="text-xl font-semibold mb-3">Красивый дизайн без цели</h3>
+          <p class="text-slate-400">Привлекательно выглядит, но не выполняет бизнес-функции</p>
+        </div>
+        <div class="tech-card">
+          <div class="text-green-400 text-2xl mb-3">✓</div>
+          <h3 class="text-xl font-semibold mb-3">Продукт с пониманием задачи</h3>
+          <p class="text-slate-400">Решает проблему, упрощает работу, приносит результат</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-16">
+      <div class="mono text-sm text-cyan-400 mb-4">[03] SERVICES</div>
+      <h2 class="text-3xl md:text-5xl font-bold">Услуги</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="tech-card fade-in flex flex-col">
+        <div class="mono text-xs text-cyan-400 mb-3">MODULE.01 / WEB</div>
+        <h3 class="text-2xl font-bold mb-4">Сайты под ключ</h3>
+        <p class="text-slate-400 mb-6">Разрабатываю лендинги, корпоративные сайты, интернет-магазины и веб-сервисы. Продумываю структуру, UX/UI дизайн и техническую реализацию. Адаптирую под любые устройства.</p>
+        <ul class="space-y-2 mb-6 text-sm text-slate-400">
+          <li>• Анализ задачи и целевой аудитории</li>
+          <li>• Проработка структуры и сценариев</li>
+          <li>• UX/UI дизайн и адаптивная вёрстка</li>
+          <li>• Разработка, запуск, обучение</li>
+        </ul>
+        <p class="text-xs text-slate-500 mb-6">Подходит: запуск продукта, презентация компании, онлайн-продажи, сбор заявок.</p>
+        <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+          <span class="chip text-xs">Лендинги</span><span class="chip text-xs">Корпоративные</span><span class="chip text-xs">Магазины</span>
+        </div>
+        <a href="#contact" class="btn-secondary w-full text-sm">Обсудить задачу →</a>
+      </div>
+      <div class="tech-card fade-in flex flex-col">
+        <div class="mono text-xs text-cyan-400 mb-3">MODULE.02 / MOBILE</div>
+        <h3 class="text-2xl font-bold mb-4">Мобильные приложения</h3>
+        <p class="text-slate-400 mb-6">Создаю нативные и кроссплатформенные приложения. Беру на себя всё: от концепции и прототипа до публикации в App Store и Google Play.</p>
+        <ul class="space-y-2 mb-6 text-sm text-slate-400">
+          <li>• Анализ сценариев использования</li>
+          <li>• Прототип и UI/UX дизайн</li>
+          <li>• Разработка iOS / Android</li>
+          <li>• Тесты и публикация в сторах</li>
+        </ul>
+        <p class="text-xs text-slate-500 mb-6">Подходит: мобильные сервисы, синхронизация данных, инструменты работы с контентом.</p>
+        <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+          <span class="chip text-xs">iOS</span><span class="chip text-xs">Android</span><span class="chip text-xs">Кроссплатформа</span>
+        </div>
+        <a href="#contact" class="btn-secondary w-full text-sm">Обсудить задачу →</a>
+      </div>
+      <div class="tech-card fade-in flex flex-col">
+        <div class="mono text-xs text-cyan-400 mb-3">MODULE.03 / CRM</div>
+        <h3 class="text-2xl font-bold mb-4">CRM и автоматизация</h3>
+        <p class="text-slate-400 mb-6">Собираю CRM под бизнес-процессы клиента, по аналогии с amoCRM, Bitrix24 и другими системами. Настраиваю воронки продаж, интеграции с телефонией и аналитику. Помогаю навести порядок в данных и автоматизировать рутину.</p>
+        <ul class="space-y-2 mb-6 text-sm text-slate-400">
+          <li>• Анализ текущих процессов</li>
+          <li>• Структура CRM и воронки продаж</li>
+          <li>• Интеграции и аналитика</li>
+          <li>• Обучение команды</li>
+        </ul>
+        <p class="text-xs text-slate-500 mb-6">Подходит: управление заявками, контроль отдела продаж, автоматизация рутины.</p>
+        <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+          <span class="chip text-xs">CRM</span><span class="chip text-xs">Воронки</span><span class="chip text-xs">Интеграции</span>
+        </div>
+        <a href="#contact" class="btn-secondary w-full text-sm">Обсудить задачу →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-10">
+      <div class="mono text-sm text-cyan-400 mb-4">[04] CASES</div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Проекты и кейсы</h2>
+      <p class="text-lg text-slate-400 max-w-3xl">Реализованные проекты: каталоги и сайты, CRM-системы, приложения и обработка медиа. Каждый модуль — по схеме: задача → решение → что сделано → результат.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-3 mb-12 fade-in" role="group" aria-label="Фильтр кейсов">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">Все</button>
+      <button class="filter-btn" data-filter="web" aria-pressed="false">Сайты</button>
+      <button class="filter-btn" data-filter="apps" aria-pressed="false">Приложения</button>
+      <button class="filter-btn" data-filter="crm" aria-pressed="false">CRM</button>
+      <button class="filter-btn" data-filter="automation" aria-pressed="false">Автоматизация</button>
+      <button class="filter-btn" data-filter="media" aria-pressed="false">Фото/медиа</button>
+    </div>
+
+    <!--
+      КАК ДОБАВИТЬ СКРИНШОТЫ: положите файлы в папку assets/cases/ рядом с index.html
+      (имена ниже в атрибутах src). Пока файла нет — показывается подписанный плейсхолдер.
+    -->
+    <div class="space-y-8">
+
+      <article class="tech-card fade-in case-item" data-category="web">
+        <div class="case-grid">
+          <div class="space-y-4">
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">goroda-mira.ru</span></div>
+              <div class="shot-body">
+                <div class="shot-fallback">[СКРИНШОТ: главный экран каталога]<br>файл: assets/cases/goroda-mira-hero.jpg</div>
+                <img src="assets/cases/goroda-mira-hero.jpg" alt="Города Мира — главный экран каталога коттеджей посуточно" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">goroda-mira.ru / catalog</span></div>
+              <div class="shot-body">
+                <div class="shot-fallback">[СКРИНШОТ: фильтры и карточки объектов]<br>файл: assets/cases/goroda-mira-catalog.jpg</div>
+                <img src="assets/cases/goroda-mira-catalog.jpg" alt="Города Мира — каталог с фильтрами по районам, удобствам и цене" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="mono text-xs text-cyan-400">CASE.01 / WEB · CATALOG</span>
+              <span class="mono text-xs text-green-400">● LIVE</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">«Города Мира» — каталог коттеджей и банкетных площадок посуточно</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">Собрать предложение коттеджей посуточно в СПб и Ленобласти — включая дома для свадеб, юбилеев и корпоративов — в единый управляемый каталог, где посетитель сам быстро подбирает объект под свой сценарий.</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">Каталог с многопараметровой фильтрацией: район, удобства (баня, бассейн, купель, сауна), количество спален и спальных мест, цена за сутки. Плюс быстрые теги популярных сценариев, поиск по названию или адресу и сортировка выдачи.</p></div>
+            <div class="case-row"><div class="field-label">Что сделано</div>
+              <ul class="text-slate-400 text-sm space-y-1 mt-1">
+                <li>• Структура каталога и карточки объектов с ценой за сутки и характеристиками</li>
+                <li>• Фильтры: район, удобства, спальни от, спальные места от, цена за сутки</li>
+                <li>• Быстрые теги: «на выходные», «для свадьбы», «с бассейном», «на берегу озера» и др.</li>
+                <li>• Поиск по названию или адресу, сортировка выдачи</li>
+                <li>• Разделы «Каталог коттеджей» и «Площадки для мероприятий и банкетов»</li>
+                <li>• Адаптив и запуск</li>
+              </ul>
+            </div>
+            <div class="case-row"><div class="field-label">Результат</div><p class="text-slate-400 text-sm">Подбор объекта по критериям занимает минуты вместо переписки с менеджером; каталог легко пополнять и расширять новыми районами и удобствами.</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Полный цикл: структура, дизайн, разработка, запуск.</p></div>
+            <div class="flex flex-wrap gap-2 my-5">
+              <span class="chip text-xs">Каталог</span><span class="chip text-xs">Фильтры</span><span class="chip text-xs">Поиск</span><span class="chip text-xs">Сортировка</span><span class="chip text-xs">Адаптив</span>
+            </div>
+            <a href="https://goroda-mira.ru" target="_blank" rel="noopener" class="btn-secondary text-sm">Смотреть кейс →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tech-card fade-in case-item" data-category="web">
+        <div class="case-grid">
+          <div class="space-y-4">
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">severnye-usadby.vercel.app</span></div>
+              <div class="shot-body">
+                <div class="shot-fallback">[СКРИНШОТ: hero-карусель домов]<br>файл: assets/cases/severnye-usadby-hero.jpg</div>
+                <img src="assets/cases/severnye-usadby-hero.jpg" alt="Северные усадьбы — главный экран с фото-каруселью домов" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">severnye-usadby.vercel.app / houses</span></div>
+              <div class="shot-body">
+                <div class="shot-fallback">[СКРИНШОТ: карточка дома с характеристиками]<br>файл: assets/cases/severnye-usadby-house.jpg</div>
+                <img src="assets/cases/severnye-usadby-house.jpg" alt="Северные усадьбы — карточка дома с характеристиками и кнопками действий" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="mono text-xs text-cyan-400">CASE.02 / WEB · RENTIER SITE</span>
+              <span class="mono text-xs text-green-400">● LIVE</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">«Северные усадьбы» — сайт рантье четырёх загородных домов</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">Презентовать четыре дома посуточной аренды с разным характером — от виллы на берегу Невы до усадьбы с банным комплексом — и помочь гостю выбрать дом под свою компанию и повод.</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">Структура «четыре дома — четыре сценария отдыха»: полноэкранная фото-карусель на главном экране, карточки домов с понятными характеристиками (гости, спальни, площадь, бассейн, парная), сравнение домов и проверка свободных дат.</p></div>
+            <div class="case-row"><div class="field-label">Что сделано</div>
+              <ul class="text-slate-400 text-sm space-y-1 mt-1">
+                <li>• Hero-карусель с переключением домов и ключевыми тегами каждого</li>
+                <li>• Карточки домов с характеристиками: гости, спальни, м², бассейн, тип парной</li>
+                <li>• Функция «Сравнить» для выбора между домами по параметрам</li>
+                <li>• Блоки «Проверить даты», «Условия», «Вопросы», «Контакты»</li>
+                <li>• Адаптив и запуск</li>
+              </ul>
+            </div>
+            <div class="case-row"><div class="field-label">Результат</div><p class="text-slate-400 text-sm">Каждый дом получил понятный сценарий презентации; гость сравнивает дома по параметрам и проверяет даты до звонка — путь до бронирования стал короче и осознаннее.</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Полный цикл: структура, дизайн, разработка, запуск.</p></div>
+            <div class="flex flex-wrap gap-2 my-5">
+              <span class="chip text-xs">Карусель</span><span class="chip text-xs">Сравнение</span><span class="chip text-xs">Проверка дат</span><span class="chip text-xs">Характеристики</span>
+            </div>
+            <a href="https://severnye-usadby.vercel.app" target="_blank" rel="noopener" class="btn-secondary text-sm">Смотреть кейс →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tech-card fade-in case-item" data-category="web">
+        <div class="case-grid">
+          <figure class="shot-frame">
+            <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">barbershop-freedom.vercel.app</span></div>
+            <div class="shot-body">
+              <div class="shot-fallback">[СКРИНШОТ: лендинг барбершопа]<br>файл: assets/cases/barbershop-freedom.jpg</div>
+              <img src="assets/cases/barbershop-freedom.jpg" alt="Лендинг барбершопа — услуги и запись" loading="lazy" onerror="this.remove()">
+            </div>
+          </figure>
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="mono text-xs text-cyan-400">CASE.03 / WEB · LANDING</span>
+              <span class="mono text-xs text-green-400">● LIVE</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">Лендинг барбершопа — услуги и онлайн-запись</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">Презентовать услуги барбершопа и дать клиенту простой способ записаться без звонка.</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">Лендинг с услугами, ценами и формой записи: понятная структура для ниши барбершопов, салонов красоты и частных мастеров.</p></div>
+            <div class="case-row"><div class="field-label">Что сделано</div><p class="text-slate-400 text-sm">Структура и сценарии, UX/UI дизайн, адаптивная вёрстка, разработка, интеграция формы записи, запуск.</p></div>
+            <div class="case-row"><div class="field-label">Результат</div><p class="text-slate-400 text-sm">Клиент видит услуги, цены и записывается онлайн; мастер или салон получает заявки в структурированном виде.</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Полный цикл: от идеи и дизайна до разработки и запуска.</p></div>
+            <div class="flex flex-wrap gap-2 my-5">
+              <span class="chip text-xs">Лендинг</span><span class="chip text-xs">Услуги</span><span class="chip text-xs">Запись</span>
+            </div>
+            <a href="https://barbershop-freedom.vercel.app" target="_blank" rel="noopener" class="btn-secondary text-sm">Смотреть кейс →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 4: ЗАМЕНИТЬ на реальные данные (название, ниша, скриншот, ссылка) -->
+      <article class="tech-card fade-in case-item" data-category="web">
+        <div class="case-grid">
+          <figure class="shot-frame">
+            <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">[домен уточнить]</span></div>
+            <div class="shot-body"><div class="shot-fallback">[СКРИНШОТ САЙТА №4]</div></div>
+          </figure>
+          <div>
+            <div class="mono text-xs text-cyan-400 mb-3">CASE.04 / WEB · [НИША]</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">Сайт №4 — [название и ниша: добавить]</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">[Описать задачу клиента — добавить реальные данные]</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">[Описать решение — добавить реальные данные]</p></div>
+            <div class="case-row"><div class="field-label">Результат</div><p class="text-slate-400 text-sm">[Описать качественный результат — добавить]</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Полный цикл разработки.</p></div>
+            <div class="flex flex-wrap gap-2 my-5"><span class="chip text-xs">[тег]</span><span class="chip text-xs">[тег]</span></div>
+            <a href="#" class="btn-secondary text-sm">Смотреть кейс →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tech-card fade-in case-item" data-category="crm automation">
+        <div class="case-grid">
+          <div class="space-y-4">
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">crm / dashboard</span></div>
+              <div class="shot-body"><div class="shot-fallback">[ИНТЕРФЕЙС CRM]<br>файл: assets/cases/crm-dashboard.jpg</div>
+                <img src="assets/cases/crm-dashboard.jpg" alt="CRM-система для агентства недвижимости — рабочий стол" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+            <div class="p-4 border border-slate-700 rounded bg-black bg-opacity-30">
+              <div class="mono text-xs text-cyan-400 mb-3">CRM.SCHEMA</div>
+              <div class="flex flex-wrap items-center gap-2 mono text-xs text-slate-300">
+                <span class="chip text-xs">Заявки</span>→<span class="chip text-xs">Объекты</span>→<span class="chip text-xs">Воронка</span>→<span class="chip text-xs">Аналитика</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mono text-xs text-cyan-400 mb-3">CASE.05 / CRM · AUTOMATION</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">CRM-система для агентства недвижимости</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">Упорядочить работу агентства: навести порядок в клиентской базе и объектах, автоматизировать обработку заявок и контролировать воронку продаж.</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">CRM, адаптированная под процессы агентства недвижимости: карточки объектов и клиентов, этапы сделок, ответственные, задачи и напоминания, аналитика по заявкам и сделкам.</p></div>
+            <div class="case-row"><div class="field-label">Что внутри</div>
+              <ul class="text-slate-400 text-sm space-y-1 mt-1">
+                <li>• Учёт объектов недвижимости и карточки клиентов</li>
+                <li>• Работа с заявками и воронка продаж по этапам</li>
+                <li>• Назначение ответственных, задачи и напоминания</li>
+                <li>• Интеграция с телефонией [если есть — уточнить]</li>
+                <li>• Аналитика по заявкам и сделкам</li>
+              </ul>
+            </div>
+            <div class="case-row"><div class="field-label">Результат для бизнеса</div><p class="text-slate-400 text-sm">Контроль всего пути от первой заявки до закрытия сделки, меньше ручной рутины, прозрачная картина по менеджерам и объектам, упорядоченные данные.</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Анализ процессов, проектирование, разработка, внедрение, обучение.</p></div>
+            <div class="case-row"><div class="field-label">Стек</div><p class="text-slate-400 text-sm mono text-xs">[УКАЗАТЬ СТЕК]</p></div>
+            <div class="flex flex-wrap gap-2 my-5">
+              <span class="chip text-xs">CRM</span><span class="chip text-xs">Воронка</span><span class="chip text-xs">Аналитика</span><span class="chip text-xs">Интеграции</span>
+            </div>
+            <a href="#contact" class="btn-secondary text-sm">Запросить демо →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tech-card fade-in case-item" data-category="automation apps">
+        <div class="case-grid">
+          <figure class="shot-frame">
+            <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">app / calendar-sync</span></div>
+            <div class="shot-body"><div class="shot-fallback">[ЭКРАНЫ ПРИЛОЖЕНИЯ]<br>файл: assets/cases/calendar-app.jpg</div>
+              <img src="assets/cases/calendar-app.jpg" alt="Приложение синхронизации календарей посуточной аренды — экраны" loading="lazy" onerror="this.remove()">
+            </div>
+          </figure>
+          <div>
+            <div class="mono text-xs text-cyan-400 mb-3">CASE.06 / APP · AUTOMATION</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">Приложение для синхронизации календарей посуточной аренды</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">Снизить риск двойных бронирований для объектов, размещённых на нескольких площадках, и убрать ручную проверку календарей.</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">Приложение, которое синхронизирует календари бронирования объектов между площадками и автоматически обновляет доступность дат.</p></div>
+            <div class="case-row"><div class="field-label">Что сделано</div>
+              <ul class="text-slate-400 text-sm space-y-1 mt-1">
+                <li>• Синхронизация календарей объектов посуточной аренды</li>
+                <li>• Централизованное управление объектами и бронированиями</li>
+                <li>• Автоматическое обновление доступности дат</li>
+                <li>• Понятный интерфейс для владельцев и менеджеров</li>
+              </ul>
+            </div>
+            <div class="case-row"><div class="field-label">Параметры</div><p class="text-slate-400 text-sm mono text-xs">[интеграции] · [платформы] · [источники календарей] · [частота синхронизации] — уточнить</p></div>
+            <div class="case-row"><div class="field-label">Результат</div><p class="text-slate-400 text-sm">Владельцы и менеджеры управляют бронированиями из одной точки без ручной сверки календарей каждой площадки.</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Полный цикл: анализ, проектирование, разработка, публикация.</p></div>
+            <div class="flex flex-wrap gap-2 my-5">
+              <span class="chip text-xs">Синхронизация</span><span class="chip text-xs">Календари</span><span class="chip text-xs">Бронирования</span>
+            </div>
+            <a href="#contact" class="btn-secondary text-sm">Запросить демо →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tech-card fade-in case-item" data-category="media apps">
+        <div class="case-grid">
+          <div class="space-y-4">
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">HDR Batch 1.2.1 — HDR-эффект для папки фотографий</span></div>
+              <div class="shot-body">
+                <div class="shot-fallback">[ИНТЕРФЕЙС: HDR-эффект для папки фото]<br>файл: assets/cases/hdr-batch-effect.png</div>
+                <img src="assets/cases/hdr-batch-effect.png" alt="HDR Batch — режим HDR-эффекта для папки фотографий: пресет, настройки эффекта, параметры сохранения" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+            <figure class="shot-frame">
+              <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">HDR Batch 1.2.1 — пакетное объединение экспозиционных серий</span></div>
+              <div class="shot-body">
+                <div class="shot-fallback">[ИНТЕРФЕЙС: настоящий HDR из брекетинга]<br>файл: assets/cases/hdr-batch-bracketing.png</div>
+                <img src="assets/cases/hdr-batch-bracketing.png" alt="HDR Batch — режим брекетинга: группировка серий, тональное отображение, объединение экспозиций, экспорт" loading="lazy" onerror="this.remove()">
+              </div>
+            </figure>
+            <div class="grid grid-cols-2 gap-4">
+              <figure class="shot-frame">
+                <div class="shot-bar"><span class="shot-dot"></span><span class="shot-url mono">BEFORE</span></div>
+                <div class="shot-body"><div class="shot-fallback">[ИСХОДНЫЙ КАДР]<br>assets/cases/hdr-before.jpg</div>
+                  <img src="assets/cases/hdr-before.jpg" alt="Исходный кадр до обработки" loading="lazy" onerror="this.remove()">
+                </div>
+              </figure>
+              <figure class="shot-frame">
+                <div class="shot-bar"><span class="shot-dot live"></span><span class="shot-url mono">AFTER / HDR</span></div>
+                <div class="shot-body"><div class="shot-fallback">[РЕЗУЛЬТАТ HDR]<br>assets/cases/hdr-after.jpg</div>
+                  <img src="assets/cases/hdr-after.jpg" alt="Результат HDR-обработки" loading="lazy" onerror="this.remove()">
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="mono text-xs text-cyan-400">CASE.07 / DESKTOP · MEDIA PIPELINE</span>
+              <span class="mono text-xs text-slate-500">v1.2.1</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">HDR Batch — приложение для пакетной обработки фотографий и настоящего HDR</h3>
+            <div class="case-row"><div class="field-label">Задача</div><p class="text-slate-400 text-sm">Обрабатывать большие объёмы фотографий без ручного прохода по каждому снимку: применять одинаковую тональную коррекцию к целой папке и объединять экспозиционные серии в настоящий HDR.</p></div>
+            <div class="case-row"><div class="field-label">Решение</div><p class="text-slate-400 text-sm">Приложение с двумя режимами обработки. «HDR-эффект» — пакетная тональная коррекция одиночных фото по аналогии с популярными фоторедакторами. «Режим брекетинга» — рендеринг настоящего HDR из серии кадров с автогруппировкой, тональным отображением и экспортом в профессиональные форматы.</p></div>
+            <div class="case-row"><div class="field-label">Режим 1 · HDR-эффект для папки фотографий</div>
+              <ul class="text-slate-400 text-sm space-y-1 mt-1">
+                <li>• Пресет, применяемый ко всем фото папки; сохранение и удаление пресетов</li>
+                <li>• Тонкая настройка: HDR-эффект, яркость, контрастность, точка белого, светлые и тёмные участки, точка чёрного</li>
+                <li>• «Применить ко всем» и «Применить к выбранному»</li>
+                <li>• Предпросмотр на уменьшенной копии; экспорт всегда в полном разрешении</li>
+                <li>• Экспорт: JPEG с настраиваемым качеством, шаблон имён, поведение при дубликатах</li>
+                <li>• EXIF исходников сохраняется в JPEG; исходники не изменяются</li>
+              </ul>
+            </div>
+            <div class="case-row"><div class="field-label">Режим 2 · Настоящий HDR из серий кадров</div>
+              <ul class="text-slate-400 text-sm space-y-1 mt-1">
+                <li>• Добавление папок и файлов с сериями, автогруппировка кадров, проверка группировки</li>
+                <li>• Тональное отображение (LDR): оператор тона (локальный контраст), сила, экспозиция EV, яркость, контрастность, детализация</li>
+                <li>• Объединение экспозиций: выравнивание кадров (дрожание камеры), подавление двойных контуров (ghosting)</li>
+                <li>• Экспорт: EXR (мастер), HDR, JPEG, PNG; JSON-отчёт для каждой серии</li>
+                <li>• «Обработать всё» и «Обработать выбранную»</li>
+              </ul>
+            </div>
+            <div class="case-row"><div class="field-label">Результат</div><p class="text-slate-400 text-sm">Пакетная обработка сведена к предсказуемому пайплайну: пресет → предпросмотр → экспорт. Полное разрешение на экспорте и мастер-файлы EXR сохраняют качество рабочего процесса, исходники остаются нетронутыми.</p></div>
+            <div class="case-row"><div class="field-label">Роль</div><p class="text-slate-400 text-sm">Полный цикл: концепция, алгоритмы обработки, интерфейс, разработка.</p></div>
+            <div class="case-row"><div class="field-label">Стек</div><p class="text-slate-400 text-sm mono text-xs">[УКАЗАТЬ СТЕК]</p></div>
+            <div class="flex flex-wrap gap-2 my-5">
+              <span class="chip text-xs">Пакетная обработка</span><span class="chip text-xs">HDR</span><span class="chip text-xs">Tone mapping</span><span class="chip text-xs">Брекетинг</span><span class="chip text-xs">Пресеты</span><span class="chip text-xs">EXR / JPEG / PNG</span>
+            </div>
+            <a href="#contact" class="btn-secondary text-sm">Запросить демо →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-16">
+      <div class="mono text-sm text-cyan-400 mb-4">[05] PROCESS</div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Процесс работы</h2>
+      <p class="text-lg text-slate-400">Чёткий pipeline от идеи до запуска и поддержки.</p>
+    </div>
+    <div class="max-w-4xl space-y-12">
+      <div class="pipeline-step fade-in"><div class="pipeline-number">01</div>
+        <div class="tech-card"><h3 class="text-xl md:text-2xl font-bold mb-4">Бриф и погружение в задачу</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><div class="field-label">Что делаю я</div><p class="text-slate-400 text-sm">Обсуждаю задачу, бизнес-контекст, аудиторию и ограничения. Задаю вопросы, уточняю детали, фиксирую требования.</p></div>
+            <div><div class="field-label">Что получает клиент</div><p class="text-slate-400 text-sm">Чёткое понимание задачи, зафиксированные требования и план следующих шагов.</p></div>
+          </div></div></div>
+      <div class="pipeline-step fade-in"><div class="pipeline-number">02</div>
+        <div class="tech-card"><h3 class="text-xl md:text-2xl font-bold mb-4">Аналитика и структура</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><div class="field-label">Что делаю я</div><p class="text-slate-400 text-sm">Анализирую задачу и сценарии пользователей. Проектирую структуру продукта и ключевые функции.</p></div>
+            <div><div class="field-label">Что получает клиент</div><p class="text-slate-400 text-sm">Продуманную структуру продукта, пользовательские сценарии, план реализации.</p></div>
+          </div></div></div>
+      <div class="pipeline-step fade-in"><div class="pipeline-number">03</div>
+        <div class="tech-card"><h3 class="text-xl md:text-2xl font-bold mb-4">Дизайн и прототип</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><div class="field-label">Что делаю я</div><p class="text-slate-400 text-sm">Создаю прототипы экранов, дизайн-концепцию и UI-компоненты. Показываю промежуточные результаты для согласования.</p></div>
+            <div><div class="field-label">Что получает клиент</div><p class="text-slate-400 text-sm">Визуальный прототип и понимание, как будет выглядеть и работать продукт.</p></div>
+          </div></div></div>
+      <div class="pipeline-step fade-in"><div class="pipeline-number">04</div>
+        <div class="tech-card"><h3 class="text-xl md:text-2xl font-bold mb-4">Разработка</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><div class="field-label">Что делаю я</div><p class="text-slate-400 text-sm">Пишу код, реализую функционал и интеграции. Регулярно показываю прогресс.</p></div>
+            <div><div class="field-label">Что получает клиент</div><p class="text-slate-400 text-sm">Работающий продукт, регулярные демо и отчёты о прогрессе.</p></div>
+          </div></div></div>
+      <div class="pipeline-step fade-in"><div class="pipeline-number">05</div>
+        <div class="tech-card"><h3 class="text-xl md:text-2xl font-bold mb-4">Тестирование и доработка</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><div class="field-label">Что делаю я</div><p class="text-slate-400 text-sm">Тестирую на устройствах и сценариях, исправляю ошибки, оптимизирую производительность.</p></div>
+            <div><div class="field-label">Что получает клиент</div><p class="text-slate-400 text-sm">Протестированный продукт, готовый к запуску.</p></div>
+          </div></div></div>
+      <div class="pipeline-step fade-in"><div class="pipeline-number">06</div>
+        <div class="tech-card"><h3 class="text-xl md:text-2xl font-bold mb-4">Запуск, обучение и поддержка</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><div class="field-label">Что делаю я</div><p class="text-slate-400 text-sm">Запускаю продукт, обучаю работе с ним, обсуждаем формат дальнейшей поддержки.</p></div>
+            <div><div class="field-label">Что получает клиент</div><p class="text-slate-400 text-sm">Запущенный продукт и понимание, как он работает и что делать дальше.</p></div>
+          </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-16">
+      <div class="mono text-sm text-cyan-400 mb-4">[06] STACK & PRINCIPLES</div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Технологии и подход</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="tech-card fade-in">
+        <h3 class="text-2xl font-bold mb-6">Технологические направления</h3>
+        <div class="space-y-4">
+          <div class="p-4 bg-black bg-opacity-30 rounded"><div class="field-label">FRONTEND</div><p class="text-slate-400 text-sm mono">[УКАЗАТЬ СТЕК]</p></div>
+          <div class="p-4 bg-black bg-opacity-30 rounded"><div class="field-label">BACKEND</div><p class="text-slate-400 text-sm mono">[УКАЗАТЬ СТЕК]</p></div>
+          <div class="p-4 bg-black bg-opacity-30 rounded"><div class="field-label">MOBILE</div><p class="text-slate-400 text-sm mono">[УКАЗАТЬ СТЕК]</p></div>
+          <div class="p-4 bg-black bg-opacity-30 rounded"><div class="field-label">DATABASE</div><p class="text-slate-400 text-sm mono">[УКАЗАТЬ СТЕК]</p></div>
+          <div class="p-4 bg-black bg-opacity-30 rounded"><div class="field-label">INTEGRATIONS</div><p class="text-slate-400 text-sm mono">[УКАЗАТЬ СТЕК]</p></div>
+          <div class="p-4 bg-black bg-opacity-30 rounded"><div class="field-label">ANALYTICS / DEPLOY</div><p class="text-slate-400 text-sm mono">[УКАЗАТЬ СТЕК]</p></div>
+        </div>
+      </div>
+      <div class="tech-card fade-in">
+        <h3 class="text-2xl font-bold mb-6">Принципы работы</h3>
+        <div class="space-y-4">
+          <div><h4 class="font-semibold mb-1">Понятная коммуникация</h4><p class="text-slate-400 text-sm">Объясняю решения и их последствия для бизнеса без лишнего жаргона.</p></div>
+          <div><h4 class="font-semibold mb-1">Фиксация договорённостей</h4><p class="text-slate-400 text-sm">Все договорённости фиксирую в переписке или документах.</p></div>
+          <div><h4 class="font-semibold mb-1">Адаптация под бизнес-процессы</h4><p class="text-slate-400 text-sm">Продукт встраивается в ваши процессы, а не наоборот.</p></div>
+          <div><h4 class="font-semibold mb-1">Внимание к скорости и удобству</h4><p class="text-slate-400 text-sm">Быстрый и удобный продукт влияет на конверсию и эффективность.</p></div>
+          <div><h4 class="font-semibold mb-1">Техническая надёжность</h4><p class="text-slate-400 text-sm">Код с запасом прочности: стабильность под нагрузкой и обновлениями.</p></div>
+          <div><h4 class="font-semibold mb-1">Запуск с пониманием поддержки</h4><p class="text-slate-400 text-sm">На старте понятно, кто и как поддерживает продукт дальше.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-16">
+      <div class="mono text-sm text-cyan-400 mb-4">[07] TRUST</div>
+      <h2 class="text-3xl md:text-5xl font-bold">Почему можно доверять</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="tech-card fade-in"><div class="text-green-400 text-3xl mb-4">✓</div><h3 class="text-xl font-bold mb-3">Реальные проекты</h3><p class="text-slate-400 text-sm">Кейсы портфолио — реализованные проекты, которые работают в продакшене.</p></div>
+      <div class="tech-card fade-in"><div class="text-green-400 text-3xl mb-4">✓</div><h3 class="text-xl font-bold mb-3">Полный цикл</h3><p class="text-slate-400 text-sm">Не нужно координировать дизайнера, разработчика и тестировщика — за процесс отвечаю я.</p></div>
+      <div class="tech-card fade-in"><div class="text-green-400 text-3xl mb-4">✓</div><h3 class="text-xl font-bold mb-3">Разные направления</h3><p class="text-slate-400 text-sm">Сайты, приложения, CRM и автоматизация: понимаю специфику каждого направления.</p></div>
+      <div class="tech-card fade-in"><div class="text-green-400 text-3xl mb-4">✓</div><h3 class="text-xl font-bold mb-3">От идеи до запуска</h3><p class="text-slate-400 text-sm">Можно прийти только с идеей: проработаем концепцию и доведём до продакшена.</p></div>
+      <div class="tech-card fade-in"><div class="text-green-400 text-3xl mb-4">✓</div><h3 class="text-xl font-bold mb-3">Демо и материалы</h3><p class="text-slate-400 text-sm">По запросу покажу дополнительные скриншоты, демо или объясню архитектуру решения.</p></div>
+      <div class="tech-card fade-in"><div class="text-green-400 text-3xl mb-4">✓</div><h3 class="text-xl font-bold mb-3">Прозрачность</h3><p class="text-slate-400 text-sm">Обсуждаем детали проекта до старта: объём, этапы, формат поддержки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-16">
+      <div class="mono text-sm text-cyan-400 mb-4">[08] FAQ</div>
+      <h2 class="text-3xl md:text-5xl font-bold">Частые вопросы</h2>
+    </div>
+    <div class="max-w-4xl">
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq1"><h3 class="text-lg font-semibold">С чего начинается работа?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq1"><div class="accordion-content-inner"><p class="text-slate-400">С общения. Обсуждаем задачу, бизнес-контекст, цели и ограничения. Я задаю вопросы, чтобы понять, что нужно сделать, и формирую предложение по реализации.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq2"><h3 class="text-lg font-semibold">Можно ли прийти только с идеей?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq2"><div class="accordion-content-inner"><p class="text-slate-400">Да. Помогу проработать идею: уточню детали, предложу варианты реализации, спроектирую структуру и доведу продукт до запуска.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq3"><h3 class="text-lg font-semibold">Вы делаете дизайн и разработку под ключ?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq3"><div class="accordion-content-inner"><p class="text-slate-400">Да, полный цикл: анализ задачи, прототип, дизайн, разработка, тестирование и запуск. Вам не нужно координировать разных специалистов.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq4"><h3 class="text-lg font-semibold">Можно ли доработать существующий сайт или процессы?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq4"><div class="accordion-content-inner"><p class="text-slate-400">Да. Анализирую текущее состояние, нахожу узкие места, предлагаю улучшения и реализую доработки — как по интерфейсу, так и по внутренним процессам.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq5"><h3 class="text-lg font-semibold">Есть ли поддержка после запуска?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq5"><div class="accordion-content-inner"><p class="text-slate-400">Да, формат поддержки обсуждается индивидуально: сопровождение, изменения, исправления, новый функционал.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq6"><h3 class="text-lg font-semibold">Как оцениваются сроки и бюджет?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq6"><div class="accordion-content-inner"><p class="text-slate-400">После анализа задачи и обсуждения деталей я формирую оценку сроков и бюджета. Для больших проектов возможна поэтапная работа с фиксированными этапами.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq7"><h3 class="text-lg font-semibold">Вы работаете с iOS и Android?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq7"><div class="accordion-content-inner"><p class="text-slate-400">Да. Нативные или кроссплатформенные приложения — в зависимости от задачи и бюджета.</p></div></div></div>
+      <div class="accordion-item fade-in"><button class="accordion-header" aria-expanded="false" aria-controls="faq8"><h3 class="text-lg font-semibold">Можно ли автоматизировать отдел продаж?</h3><span class="text-2xl" aria-hidden="true">+</span></button>
+        <div class="accordion-content" id="faq8"><div class="accordion-content-inner"><p class="text-slate-400">Да: внедряю CRM, настраиваю воронки продаж, интеграции с телефонией и мессенджерами, аналитику по заявкам и сделкам.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-divider"></div>
+  <div class="container mx-auto px-6">
+    <div class="fade-in mb-16">
+      <div class="mono text-sm text-cyan-400 mb-4">[09] CONTACT</div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Обсудим ваш проект</h2>
+      <p class="text-lg text-slate-400">Расскажите о задаче — изучу детали и предложу решение.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div class="tech-card fade-in">
+        <div class="mono text-xs text-cyan-400 mb-4">REQUEST.FORM</div>
+        <h3 class="text-2xl font-bold mb-6">Форма заявки</h3>
+        <!-- ЗАМЕНИТЬ: подключить реальную форму / ссылку на Telegram / CRM -->
+        <form id="contactForm" class="space-y-5" novalidate>
+          <div><label class="form-label" for="f-name">Имя *</label><input id="f-name" name="name" type="text" class="form-input" required></div>
+          <div><label class="form-label" for="f-contact">Контакт (Telegram, email или телефон) *</label><input id="f-contact" name="contact" type="text" class="form-input" required></div>
+          <div><label class="form-label" for="f-type">Тип проекта</label>
+            <select id="f-type" name="type" class="form-input">
+              <option>Сайт</option><option>Мобильное приложение</option><option>CRM-система</option><option>Автоматизация</option><option>Другое</option>
+            </select></div>
+          <div><label class="form-label" for="f-budget">Бюджет (необязательно)</label>
+            <select id="f-budget" name="budget" class="form-input">
+              <option>Пока не знаю</option><option>Есть ориентир</option>
+            </select></div>
+          <div><label class="form-label" for="f-msg">Описание задачи</label><textarea id="f-msg" name="message" rows="4" class="form-input"></textarea></div>
+          <p class="mono text-xs text-red-400 hidden" id="formError" role="alert">Заполните имя и контакт</p>
+          <button type="submit" class="btn-primary w-full">Отправить заявку →</button>
+        </form>
+      </div>
+      <div class="fade-in space-y-6">
+        <div class="tech-card">
+          <div class="mono text-xs text-cyan-400 mb-4">DIRECT.CHANNELS</div>
+          <div class="space-y-4">
+            <a href="https://t.me/zasteklom_dev" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 bg-black bg-opacity-30 rounded hover:bg-opacity-50 transition-colors">
+              <div class="w-12 h-12 rounded flex items-center justify-center" style="background:rgba(34,211,238,.15)"><span class="text-xl">✈</span></div>
+              <div><div class="field-label">TELEGRAM</div><div class="font-semibold">@zasteklom_dev</div></div>
+            </a>
+            <a href="tel:+79933086227" class="flex items-center gap-4 p-4 bg-black bg-opacity-30 rounded hover:bg-opacity-50 transition-colors">
+              <div class="w-12 h-12 rounded flex items-center justify-center" style="background:rgba(34,211,238,.15)"><span class="text-xl">☎</span></div>
+              <div><div class="field-label">PHONE</div><div class="font-semibold">+7 993 308-62-27</div></div>
+            </a>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="mono text-xs text-cyan-400 mb-4">CONTROL.PANEL</div>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded"><span class="text-sm">Статус</span><span class="text-green-400 font-semibold text-sm">Доступен для проектов</span></div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded"><span class="text-sm">Формат</span><span class="text-cyan-400 font-semibold text-sm">Удалённо</span></div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded"><span class="text-sm">География</span><span class="text-cyan-400 font-semibold text-sm">По всему миру</span></div>
+            <div class="flex justify-between items-center p-3 bg-black bg-opacity-30 rounded"><span class="text-sm">Первый шаг</span><span class="text-slate-300 text-sm">Запросить консультацию</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="py-12 relative" style="border-top:1px solid rgba(148,163,184,.12)">
+  <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div><h3 class="text-xl font-bold mb-3">ИЛЬЯ ФАЛЮШ</h3><p class="text-sm text-slate-400">Частный специалист по разработке digital-продуктов полного цикла.</p></div>
+      <div><h4 class="font-semibold mb-4">Навигация</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="#services" class="hover:text-cyan-400">Услуги</a></li><li><a href="#cases" class="hover:text-cyan-400">Кейсы</a></li>
+          <li><a href="#process" class="hover:text-cyan-400">Процесс</a></li><li><a href="#tech" class="hover:text-cyan-400">Технологии</a></li>
+          <li><a href="#contact" class="hover:text-cyan-400">Контакты</a></li>
+        </ul></div>
+      <div><h4 class="font-semibold mb-4">Live-проекты</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="https://goroda-mira.ru" target="_blank" rel="noopener" class="hover:text-cyan-400 mono text-xs">goroda-mira.ru</a></li>
+          <li><a href="https://severnye-usadby.vercel.app" target="_blank" rel="noopener" class="hover:text-cyan-400 mono text-xs">severnye-usadby.vercel.app</a></li>
+          <li><a href="https://barbershop-freedom.vercel.app" target="_blank" rel="noopener" class="hover:text-cyan-400 mono text-xs">barbershop-freedom.vercel.app</a></li>
+        </ul></div>
+      <div><h4 class="font-semibold mb-4">Контакты</h4>
+        <ul class="space-y-2 text-sm text-slate-400"><li>Telegram: @zasteklom_dev</li><li>+7 993 308-62-27</li></ul>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="chip text-xs">WEB</span><span class="chip text-xs">MOBILE</span><span class="chip text-xs">CRM</span></div></div>
+    </div>
+    <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style="border-top:1px solid rgba(148,163,184,.12)">
+      <p class="text-sm text-slate-400">© 2026 Илья Фалюш. Все права защищены.</p>
+      <p class="mono text-xs text-slate-500">DESIGNED & DEVELOPED BY ILYA FALYUSH</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn'),closeMenu=document.getElementById('closeMenu'),mobileMenu=document.getElementById('mobileMenu');
+function setMenu(open){mobileMenu.classList.toggle('active',open);mobileMenu.setAttribute('aria-hidden',String(!open));menuBtn.setAttribute('aria-expanded',String(open));}
+menuBtn.addEventListener('click',()=>setMenu(true));
+closeMenu.addEventListener('click',()=>setMenu(false));
+mobileMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>setMenu(false)));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}}),{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+const fBtns=document.querySelectorAll('.filter-btn'),cases=document.querySelectorAll('.case-item');
+fBtns.forEach(b=>b.addEventListener('click',()=>{
+  fBtns.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});
+  b.classList.add('active');b.setAttribute('aria-pressed','true');
+  const f=b.dataset.filter;
+  cases.forEach(c=>{const cats=c.dataset.category.split(' ');c.style.display=(f==='all'||cats.includes(f))?'':'none';});
+}));
+
+document.querySelectorAll('.accordion-header').forEach(h=>h.addEventListener('click',()=>{
+  const c=h.nextElementSibling,open=c.classList.contains('active');
+  document.querySelectorAll('.accordion-content').forEach(x=>{x.classList.remove('active');x.previousElementSibling.setAttribute('aria-expanded','false');x.previousElementSibling.querySelector('span').textContent='+';});
+  if(!open){c.classList.add('active');h.setAttribute('aria-expanded','true');h.querySelector('span').textContent='−';}
+}));
+
+const form=document.getElementById('contactForm'),err=document.getElementById('formError');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=form.name.value.trim(),contact=form.contact.value.trim();
+  if(!name||!contact){err.classList.remove('hidden');return;}
+  err.classList.add('hidden');
+  const btn=form.querySelector('button[type="submit"]'),orig=btn.innerHTML;
+  btn.innerHTML='✓ Заявка отправлена';btn.style.background='#22C55E';btn.style.borderColor='#22C55E';btn.disabled=true;
+  setTimeout(()=>{form.reset();btn.innerHTML=orig;btn.style.background='';btn.style.borderColor='';btn.disabled=false;},3000);
+});
+</script>
+</body>
+</html>
